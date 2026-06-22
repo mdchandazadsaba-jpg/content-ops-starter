@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Chand Azad — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --accent: #ff6b2b;
+    --accent2: #7c3aed;
+    --gold: #f5c842;
+    --text: #eeeef2;
+    --muted: #6e6e8a;
+    --border: rgba(255,255,255,0.06);
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+ 
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.08s linear;
+    opacity: 0.5;
+  }
+ 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 600;
+  }
+  .nav-links a:hover { color: var(--text); }
+ 
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,107,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-role {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-role strong { color: var(--text); font-weight: 600; }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--text); }
+ 
+  /* Hero Visual */
+  .hero-visual {
+    display: flex; justify-content: flex-end; align-items: center;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+  }
+  .avatar-frame {
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 80px rgba(124,58,237,0.3);
+  }
+  .avatar-frame::before {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--gold));
+    z-index: -1;
+    animation: rotateBorder 4s linear infinite;
+  }
+  .avatar-inner {
+    width: 330px; height: 330px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  .floating-badge {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .badge-1 { bottom: 30px; left: -40px; animation: float 3s ease-in-out infinite; }
+  .badge-2 { top: 30px; right: -40px; animation: float 3s 1.5s ease-in-out infinite; }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 6px; }
+ 
+  /* SECTIONS */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    line-height: 1;
+  }
+ 
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .about-text { color: var(--muted); line-height: 1.9; font-size: 1rem; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.5px; }
+ 
+  /* SKILLS */
+  .skills-wrapper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { border-color: rgba(255,107,43,0.3); transform: translateY(-4px); }
+  .skill-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .skill-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .skill-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  .skill-bar-wrap { margin-top: 1rem; background: var(--surface); border-radius: 10px; height: 4px; overflow: hidden; }
+  .skill-bar { height: 4px; border-radius: 10px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+ 
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--border);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .project-card:hover .project-num { color: rgba(255,107,43,0.12); }
+  .project-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .project-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .stack-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+ 
+  /* EDUCATION */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: flex; align-items: center; gap: 2rem;
+    transition: all 0.25s;
+    margin-bottom: 1rem;
+  }
+  .edu-card:hover { border-color: rgba(245,200,66,0.4); transform: translateX(5px); }
+  .edu-icon {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), #e6a817);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; flex-shrink: 0;
+  }
+  .edu-degree { font-size: 1.1rem; font-weight: 700; }
+  .edu-inst { font-size: 0.9rem; color: var(--muted); margin-top: 0.2rem; }
+  .edu-year {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-align: right;
+  }
+ 
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-info { }
+  .contact-intro { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+    text-decoration: none; color: var(--text);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-link-icon { font-size: 1.3rem; }
+  .contact-form-area { }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 110px; }
+ 
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--muted); font-size: 0.82rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--accent); letter-spacing: 3px; }
+ 
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+ 
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+ 
+  /* Divider line */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+ 
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+ 
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; text-align: center; }
+    .hero-visual { justify-content: center; margin-top: 3rem; }
+    .hero-cta { justify-content: center; }
+    .hero-role { margin: 1.2rem auto 0; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .skills-wrapper, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .edu-card { flex-direction: column; text-align: center; }
+    .edu-year { margin: 0 auto; }
+    .avatar-frame, .avatar-inner { width: 230px; height: 230px; }
+    .avatar-inner { font-size: 5rem; }
+    .badge-1, .badge-2 { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MCA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">✦ Available for Work</div>
+    <h1 class="hero-name">MD Chand<br><span>Azad</span></h1>
+    <p class="hero-role">
+      <strong>Video Editor</strong> &amp; <strong>BCA Student</strong> crafting cinematic stories frame by frame — with a touch of code on the side.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-frame">
+      <div class="avatar-inner">MCA</div>
+      <div class="floating-badge badge-1">
+        <span class="badge-dot"></span>🎬 Video Editor
+      </div>
+      <div class="floating-badge badge-2">
+        <span class="badge-dot"></span>💻 BCA 2nd Year
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<hr class="divider">
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">About Me</div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Hey! I'm <strong>MD Chand Azad</strong> — a passionate <strong>Video Editor</strong> and second-year <strong>BCA student</strong>. I blend creativity with technical skills to create visuals that hit different.</p>
+      <p>Whether it's a cinematic reel, a YouTube video, a short film, or a social media edit — I bring stories to life through powerful cuts, colour grading, and smooth transitions that keep audiences hooked.</p>
+      <p>Alongside my editing journey, I'm building my coding skills — understanding the logic behind the tech that powers the digital world. I'm someone who <strong>never stops learning</strong> and always looks for the next big challenge.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years of Video Editing Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Projects Edited</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BCA</div>
+        <div class="stat-label">2nd Year — Computer Applications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Creative Ideas in the Pipeline</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider">
+ 
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">My Skills</div>
+  <div class="skills-wrapper">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">Video Editing</div>
+      <div class="skill-desc">Cinematic cuts, transitions, and storytelling. Expert-level in editing software with a strong creative eye.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Color Grading</div>
+      <div class="skill-desc">Transforming raw footage with powerful color grading to set the perfect mood and tone.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">✨</div>
+      <div class="skill-name">Motion Graphics</div>
+      <div class="skill-desc">Creating smooth animations, titles, and visual effects that elevate any video project.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Coding (Learning)</div>
+      <div class="skill-desc">Growing skills in programming — HTML, CSS, and diving into the logic of software development through BCA.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:45%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎵</div>
+      <div class="skill-name">Audio Editing</div>
+      <div class="skill-desc">Sound design, mixing, and syncing audio perfectly with visuals for a complete multimedia experience.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Social Media Content</div>
+      <div class="skill-desc">Reels, Shorts, and viral-format edits optimized for Instagram, YouTube, and beyond.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider">
+ 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <div class="section-title">Featured Projects</div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-tag">🎬 Cinematic Edit</div>
+      <div class="project-title">Short Film — "Roshan Ki Kahani"</div>
+      <div class="project-desc">A short narrative film edited from raw footage to a polished cinematic experience — complete with colour grading, sound design, and transitions.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Premiere Pro</span>
+        <span class="stack-pill">Color Grading</span>
+        <span class="stack-pill">Sound Mix</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-tag">📱 Social Media</div>
+      <div class="project-title">Instagram Reels Package</div>
+      <div class="project-desc">A series of trending-format reels with beat-synced cuts, motion text, and viral aesthetics for a local brand's social media growth.</div>
+      <div class="project-stack">
+        <span class="stack-pill">CapCut</span>
+        <span class="stack-pill">After Effects</span>
+        <span class="stack-pill">Trending Audio</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-tag">🎓 College Project</div>
+      <div class="project-title">BCA Presentation — Web Tech</div>
+      <div class="project-desc">A fully designed presentation + demo on web technologies for college — combining my coding knowledge with creative design skills.</div>
+      <div class="project-stack">
+        <span class="stack-pill">HTML</span>
+        <span class="stack-pill">CSS</span>
+        <span class="stack-pill">PowerPoint</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-tag">🎵 Music Video</div>
+      <div class="project-title">Fan Edit — Music Video Montage</div>
+      <div class="project-desc">A dynamic music video edit with multi-layer compositing, glitch effects, and energy-matching cuts that sync perfectly with the beat.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Premiere Pro</span>
+        <span class="stack-pill">Motion FX</span>
+        <span class="stack-pill">VFX</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider">
+ 
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">My Journey</div>
+  <div class="section-title">Education</div>
+  <div class="edu-card reveal">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-inst">Currently pursuing — 2nd Year</div>
+    </div>
+    <div class="edu-year">2023 – 2026<br><span style="color:var(--muted); font-size:0.72rem;">In Progress</span></div>
+  </div>
+  <div class="edu-card reveal">
+    <div class="edu-icon">🏫</div>
+    <div>
+      <div class="edu-degree">Higher Secondary (12th)</div>
+      <div class="edu-inst">Completed — Science Stream</div>
+    </div>
+    <div class="edu-year">2023<br><span style="color:var(--accent); font-size:0.72rem;">Completed ✓</span></div>
+  </div>
+</section>
+ 
+<hr class="divider">
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Talk</div>
+  <div class="section-title">Get In Touch</div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <p class="contact-intro">Looking for a skilled video editor for your next project? Or just want to connect? I'm always open to new opportunities, collaborations, and conversations.</p>
+      <a class="contact-link" href="mailto:mdchandazad@gmail.com">
+        <span class="contact-link-icon">📧</span>
+        mdchandazad@gmail.com
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-icon">📱</span>
+        WhatsApp / Phone
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-icon">📸</span>
+        Instagram — @mdchandazad
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-icon">▶️</span>
+        YouTube Channel
+      </a>
+    </div>
+    <div class="contact-form-area">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="john@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%; cursor:none;" onclick="alert('Message sent! I will get back to you soon 🙌')">Send Message ✦</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MCA</div>
+  <div>MD Chand Azad — Video Editor & BCA Student</div>
+  <div>Made with ❤️ &amp; Code</div>
+</footer>
+ 
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+ 
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
